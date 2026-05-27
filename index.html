@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Moon Live Agency – TikTok Live Ibagué</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ════════════════════════════════════════
+   VARIABLES & RESET
+════════════════════════════════════════ */
+:root{
+  --navy:#0D1B3E;
+  --navy2:#112040;
+  --blue:#2563EB;
+  --blue2:#3B82F6;
+  --sky:#60A5FA;
+  --purple:#7C3AED;
+  --violet:#8B5CF6;
+  --pink:#EC4899;
+  --teal:#06B6D4;
+  --white:#FFFFFF;
+  --offwhite:#F0F6FF;
+  --light:#E8F0FE;
+  --muted:#94A3B8;
+  --card-bg:rgba(255,255,255,0.06);
+  --card-border:rgba(255,255,255,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#0a1628}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue2),var(--violet));border-radius:5px}
+
+/* ════════════════════════════════════════
+   ANIMATED GRADIENT BG ORBS (global)
+════════════════════════════════════════ */
+.orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.35;animation:orb-move var(--t,12s) ease-in-out infinite alternate}
+@keyframes orb-move{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(var(--tx,40px),var(--ty,40px)) scale(var(--s,1.15))}
+}
+.orb-blue{background:radial-gradient(circle,#2563EB,transparent 70%);width:500px;height:500px;--t:14s;--tx:60px;--ty:-40px;--s:1.2}
+.orb-purple{background:radial-gradient(circle,#7C3AED,transparent 70%);width:400px;height:400px;--t:11s;--tx:-50px;--ty:60px;--s:0.9}
+.orb-pink{background:radial-gradient(circle,#EC4899,transparent 70%);width:350px;height:350px;--t:16s;--tx:30px;--ty:50px;--s:1.1}
+.orb-teal{background:radial-gradient(circle,#06B6D4,transparent 70%);width:300px;height:300px;--t:9s;--tx:-30px;--ty:-30px;--s:1.3}
+
+/* ════════════════════════════════════════
+   NAVBAR
+════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 56px;
+  background:rgba(13,27,62,0.7);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  transition:padding .3s,background .3s;
+}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-pill{
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  border-radius:14px;width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  box-shadow:0 0 24px rgba(124,58,237,.5);
+  animation:logo-pulse 3s ease-in-out infinite;
+}
+@keyframes logo-pulse{
+  0%,100%{box-shadow:0 0 24px rgba(124,58,237,.5)}
+  50%{box-shadow:0 0 40px rgba(59,130,246,.7),0 0 60px rgba(124,58,237,.3)}
+}
+.logo-name{font-size:17px;font-weight:800;color:var(--white);line-height:1.1}
+.logo-name span{display:block;font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--sky),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,0.65);font-size:13px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  color:var(--white)!important;padding:10px 24px;border-radius:30px;
+  font-weight:700!important;font-size:13px!important;
+  box-shadow:0 4px 20px rgba(124,58,237,.4);
+  transition:transform .2s,box-shadow .2s!important;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,58,237,.55)!important}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+#inicio{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:130px 20px 100px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0D1B3E 0%,#111C48 40%,#0D2060 70%,#0D1B3E 100%);
+}
+#inicio .orb-blue{top:-100px;left:-100px}
+#inicio .orb-purple{top:20%;right:-80px}
+#inicio .orb-pink{bottom:0;left:30%}
+#inicio .orb-teal{bottom:10%;right:10%}
+
+/* Grid animado de fondo */
+.grid-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(59,130,246,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(59,130,246,.07) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%);
+}
+
+.hero-inner{position:relative;z-index:2;max-width:820px}
+
+/* Live badge animado */
+.live-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.3);
+  padding:10px 22px;border-radius:50px;margin-bottom:32px;
+  font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:#F9A8D4;
+  animation:tag-glow 2.5s ease-in-out infinite;
+}
+@keyframes tag-glow{
+  0%,100%{box-shadow:0 0 0 rgba(236,72,153,0)}
+  50%{box-shadow:0 0 20px rgba(236,72,153,.25)}
+}
+.live-dot{
+  width:9px;height:9px;background:#EC4899;border-radius:50%;
+  animation:blink .9s ease-in-out infinite;
+  box-shadow:0 0 8px #EC4899;
+}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
+
+h1.hero-title{
+  font-size:clamp(44px,8vw,84px);font-weight:900;line-height:1.04;
+  margin-bottom:26px;letter-spacing:-2px;
+}
+.gtext{
+  background:linear-gradient(135deg,var(--sky) 0%,var(--violet) 50%,var(--pink) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200% auto;
+  animation:text-shimmer 4s linear infinite;
+}
+@keyframes text-shimmer{
+  0%{background-position:0% center}
+  100%{background-position:200% center}
+}
+.hero-sub{
+  font-size:clamp(16px,2.2vw,20px);color:rgba(255,255,255,0.62);
+  line-height:1.75;max-width:600px;margin:0 auto 44px;font-weight:300;
+}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-glow{
+  background:linear-gradient(135deg,var(--blue2),var(--violet));
+  color:var(--white);padding:17px 40px;border-radius:50px;
+  font-weight:700;font-size:15px;text-decoration:none;
+  box-shadow:0 6px 30px rgba(124,58,237,.45);
+  display:inline-flex;align-items:center;gap:10px;
+  position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;
+}
+.btn-glow::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  opacity:0;transition:opacity .3s;
+}
+.btn-glow:hover{transform:translateY(-4px);box-shadow:0 14px 45px rgba(124,58,237,.6)}
+.btn-glow:hover::before{opacity:1}
+.btn-glow span{position:relative;z-index:1}
+.btn-outline{
+  background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2);
+  color:var(--white);padding:17px 40px;border-radius:50px;
+  font-weight:600;font-size:15px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;
+  transition:all .3s;backdrop-filter:blur(10px);
+}
+.btn-outline:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);transform:translateY(-4px)}
+
+/* Floating cards en hero */
+.hero-floats{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+}
+.hf{
+  position:absolute;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;padding:12px 20px;
+  font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+  white-space:nowrap;
+}
+.hf1{top:22%;left:6%;animation:hf-float 5s ease-in-out infinite}
+.hf2{top:35%;right:5%;animation:hf-float 6s ease-in-out infinite reverse}
+.hf3{bottom:22%;left:8%;animation:hf-float 4.5s ease-in-out infinite 1s}
+.hf4{bottom:28%;right:7%;animation:hf-float 5.5s ease-in-out infinite .5s}
+@keyframes hf-float{
+  0%,100%{transform:translateY(0px)}
+  50%{transform:translateY(-14px)}
+}
+
+/* Stats */
+.hero-stats{
+  display:flex;justify-content:center;gap:52px;
+  margin-top:72px;padding-top:52px;
+  border-top:1px solid rgba(255,255,255,.08);
+  flex-wrap:wrap;
+}
+.stat-n{
+  font-size:38px;font-weight:900;
+  background:linear-gradient(135deg,var(--sky),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-l{font-size:13px;color:var(--muted);margin-top:2px;font-weight:400}
+
+/* ════════════════════════════════════════
+   TICKER STRIP
+════════════════════════════════════════ */
+.ticker{
+  background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink),var(--teal),var(--blue));
+  background-size:300% auto;
+  animation:ticker-bg 8s linear infinite;
+  overflow:hidden;padding:14px 0;position:relative;z-index:5;
+}
+@keyframes ticker-bg{0%{background-position:0% center}100%{background-position:300% center}}
+.ticker-inner{
+  display:flex;gap:0;
+  animation:ticker-scroll 25s linear infinite;
+  white-space:nowrap;
+}
+@keyframes ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{
+  padding:0 36px;font-size:13px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.9);
+  display:flex;align-items:center;gap:12px;flex-shrink:0;
+}
+.ticker-dot{width:6px;height:6px;background:rgba(255,255,255,.5);border-radius:50%;flex-shrink:0}
+
+/* ════════════════════════════════════════
+   SHARED SECTION STYLES
+════════════════════════════════════════ */
+section{padding:110px 20px;position:relative}
+.container{max-width:1120px;margin:0 auto;position:relative;z-index:2}
+.tag{
+  display:inline-block;
+  background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(124,58,237,.15));
+  border:1px solid rgba(124,58,237,.3);
+  color:var(--violet);font-size:11px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;padding:7px 18px;border-radius:30px;margin-bottom:18px;
+}
+.sec-title{
+  font-size:clamp(30px,5vw,50px);font-weight:900;line-height:1.12;margin-bottom:18px;letter-spacing:-1px;
+}
+.sec-desc{font-size:16px;color:var(--muted);line-height:1.85;font-weight:300}
+
+/* gradient text reutilizable */
+.gt{
+  background:linear-gradient(135deg,var(--blue2),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.gt2{
+  background:linear-gradient(135deg,var(--teal),var(--blue2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ════════════════════════════════════════
+   QUIÉNES SOMOS  (fondo claro)
+════════════════════════════════════════ */
+#quienes{background:linear-gradient(160deg,#EEF4FF 0%,#F5F0FF 50%,#EEF4FF 100%);color:#0D1B3E}
+#quienes .sec-desc{color:#4B5780}
+#quienes .tag{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.25);color:var(--purple)}
+#quienes .orb-blue{opacity:.08;top:-50px;right:-50px}
+#quienes .orb-purple{opacity:.08;bottom:-50px;left:-50px}
+
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+
+.q-visual{position:relative}
+.q-card-main{
+  background:linear-gradient(135deg,#0D2060,#1a0a4e);
+  border-radius:28px;padding:52px 40px;text-align:center;
+  box-shadow:0 30px 80px rgba(13,27,62,.3),0 0 0 1px rgba(124,58,237,.2);
+  position:relative;overflow:hidden;
+}
+.q-card-main::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(124,58,237,.25),transparent 70%);
+}
+.moon-anim{
+  font-size:100px;display:block;margin-bottom:20px;position:relative;z-index:1;
+  animation:moon-spin 8s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(124,58,237,.7));
+}
+@keyframes moon-spin{
+  0%,100%{transform:rotate(-8deg) scale(1)}
+  50%{transform:rotate(8deg) scale(1.08)}
+}
+.q-card-main h3{font-size:22px;font-weight:800;color:var(--white);position:relative;z-index:1;margin-bottom:6px}
+.q-card-main p{font-size:13px;color:rgba(255,255,255,.55);position:relative;z-index:1}
+
+.ftag{
+  position:absolute;
+  background:rgba(255,255,255,.95);
+  border-radius:14px;padding:12px 18px;
+  font-size:13px;font-weight:700;color:#0D1B3E;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 10px 30px rgba(13,27,62,.15);
+  white-space:nowrap;
+}
+.ftag1{top:-22px;right:10px;animation:hf-float 4s ease-in-out infinite}
+.ftag2{bottom:-22px;left:10px;animation:hf-float 5s ease-in-out infinite .8s}
+.ftag1 span,.ftag2 span{
+  display:inline-block;width:10px;height:10px;border-radius:50%;
+}
+.ftag1 span{background:#22C55E;box-shadow:0 0 8px #22C55E}
+.ftag2 span{background:#F59E0B;box-shadow:0 0 8px #F59E0B}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{
+  padding:9px 20px;border-radius:30px;font-size:13px;font-weight:600;
+  background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(124,58,237,.1));
+  border:1px solid rgba(124,58,237,.2);color:#3B3B8F;
+}
+
+/* ════════════════════════════════════════
+   QUÉ HACEMOS  (dark con gradiente)
+════════════════════════════════════════ */
+#hacemos{
+  background:linear-gradient(180deg,var(--navy) 0%,#0a1535 100%);
+  overflow:hidden;
+}
+#hacemos .orb-blue{top:-80px;left:30%;opacity:.3}
+#hacemos .orb-purple{bottom:-80px;right:10%;opacity:.25}
+
+.svc-header{text-align:center;margin-bottom:64px}
+.svc-header .sec-desc{max-width:520px;margin:0 auto}
+
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-card{
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:22px;padding:38px 28px;
+  transition:all .35s;cursor:default;
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(8px);
+}
+.svc-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(59,130,246,.07),rgba(124,58,237,.07));
+  opacity:0;transition:opacity .35s;
+}
+.svc-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(124,58,237,.4);
+  box-shadow:0 24px 60px rgba(10,18,48,.5),0 0 40px rgba(124,58,237,.12);
+}
+.svc-card:hover::before{opacity:1}
+/* gradient top border on hover */
+.svc-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue2),var(--violet),var(--pink));
+  transform:scaleX(0);transform-origin:left;transition:transform .35s;
+}
+.svc-card:hover::after{transform:scaleX(1)}
+
+.svc-ico{
+  width:56px;height:56px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:22px;
+  background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(124,58,237,.2));
+  border:1px solid rgba(124,58,237,.2);
+  transition:transform .3s,box-shadow .3s;
+}
+.svc-card:hover .svc-ico{transform:scale(1.1) rotate(-5deg);box-shadow:0 8px 25px rgba(124,58,237,.3)}
+.svc-card h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.svc-card p{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* ════════════════════════════════════════
+   MISIÓN Y VISIÓN  (fondo claro)
+════════════════════════════════════════ */
+#mision{background:linear-gradient(160deg,#F0F6FF 0%,#F5EDFF 50%,#EFF6FF 100%);color:#0D1B3E;overflow:hidden}
+#mision .sec-desc{color:#4B5780}
+#mision .tag{background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.25);color:var(--blue)}
+#mision .orb-blue{opacity:.07;top:-80px;right:-80px;width:600px;height:600px}
+#mision .orb-purple{opacity:.07;bottom:-80px;left:-60px;width:500px;height:500px}
+
+.mv-header{text-align:center;margin-bottom:60px}
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.mv-card{
+  border-radius:26px;padding:52px 44px;position:relative;overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+}
+.mv-card:hover{transform:translateY(-6px)}
+.mv-card.mission{
+  background:linear-gradient(145deg,#0D2060,#1a0a4e);
+  box-shadow:0 20px 60px rgba(13,27,62,.25);
+  color:var(--white);
+}
+.mv-card.vision{
+  background:linear-gradient(145deg,#0a1a4a,#0f0a3a);
+  box-shadow:0 20px 60px rgba(13,27,62,.25);
+  color:var(--white);
+}
+.mv-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.mv-card.mission::before{background:linear-gradient(90deg,var(--blue2),var(--violet))}
+.mv-card.vision::before{background:linear-gradient(90deg,var(--violet),var(--pink))}
+.mv-card .mv-icon{font-size:52px;margin-bottom:24px;display:block;filter:drop-shadow(0 0 20px rgba(124,58,237,.5))}
+.mv-card h3{font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:18px}
+.mv-card p{font-size:15px;color:rgba(255,255,255,.72);line-height:1.85}
+.mv-card p+p{margin-top:14px}
+
+/* ════════════════════════════════════════
+   LIVES GRUPALES
+════════════════════════════════════════ */
+#lives{background:linear-gradient(180deg,#0a1535 0%,var(--navy) 100%);overflow:hidden}
+#lives .orb-pink{bottom:-50px;left:20%;opacity:.2}
+#lives .orb-teal{top:10%;right:5%;opacity:.2}
+
+.lives-header{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:50px;align-items:center;margin-bottom:64px;
+}
+.dyn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dyn-card{
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:20px;padding:34px 24px;text-align:center;
+  transition:all .35s;cursor:default;backdrop-filter:blur(8px);
+  position:relative;overflow:hidden;
+}
+.dyn-card::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .35s;
+  background:radial-gradient(circle at 50% 0%,rgba(124,58,237,.12),transparent 70%);
+}
+.dyn-card:hover{
+  background:rgba(124,58,237,.1);
+  border-color:rgba(124,58,237,.35);
+  transform:translateY(-6px);
+  box-shadow:0 20px 50px rgba(10,18,48,.4),0 0 30px rgba(124,58,237,.1);
+}
+.dyn-card:hover::before{opacity:1}
+.dyn-icon{font-size:52px;display:block;margin-bottom:16px;transition:transform .3s}
+.dyn-card:hover .dyn-icon{transform:scale(1.2) rotate(-5deg)}
+.dyn-card h4{font-size:16px;font-weight:700;margin-bottom:8px}
+.dyn-card p{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* ════════════════════════════════════════
+   CONVOCATORIA  (hero secundario vibrante)
+════════════════════════════════════════ */
+#convocatorias{
+  background:linear-gradient(135deg,#0D2060 0%,#1a0a4e 40%,#2D0859 70%,#0D2060 100%);
+  overflow:hidden;
+}
+#convocatorias .orb-pink{top:-60px;right:10%;opacity:.4}
+#convocatorias .orb-blue{bottom:-80px;left:-60px;opacity:.3}
+#convocatorias .orb-teal{top:50%;right:-80px;opacity:.2}
+
+.conv-wrap{text-align:center;position:relative;z-index:2}
+.conv-box{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:32px;padding:80px 64px;
+  max-width:800px;margin:0 auto;
+  backdrop-filter:blur(20px);
+  position:relative;overflow:hidden;
+}
+.conv-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue2),var(--violet),var(--pink),transparent);
+}
+/* Animated shimmer border */
+.conv-box::after{
+  content:'';position:absolute;inset:-1px;border-radius:32px;
+  background:linear-gradient(var(--rotate,0deg),transparent 40%,rgba(124,58,237,.15),transparent 60%);
+  z-index:-1;
+  animation:border-rotate 6s linear infinite;
+}
+@keyframes border-rotate{
+  0%{--rotate:0deg}100%{--rotate:360deg}
+}
+.conv-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(236,72,153,.15);border:1px solid rgba(236,72,153,.35);
+  color:#F9A8D4;padding:10px 24px;border-radius:50px;
+  font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:28px;
+  animation:tag-glow 2.5s ease-in-out infinite;
+}
+.conv-box h2{font-size:clamp(28px,4.5vw,46px);font-weight:900;margin-bottom:20px;line-height:1.15}
+.conv-box>p{color:rgba(255,255,255,.65);font-size:16px;line-height:1.75;margin-bottom:40px;max-width:560px;margin-left:auto;margin-right:auto}
+.benefits{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:44px}
+.bene{
+  display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  padding:10px 18px;border-radius:30px;backdrop-filter:blur(10px);
+}
+.bene::before{
+  content:'✓';width:20px;height:20px;
+  background:linear-gradient(135deg,var(--blue2),var(--violet));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;flex-shrink:0;
+}
+
+/* ════════════════════════════════════════
+   ÚNETE
+════════════════════════════════════════ */
+#unete{background:var(--navy);overflow:hidden}
+#unete .orb-purple{top:0;left:30%;opacity:.2}
+#unete .orb-teal{bottom:0;right:20%;opacity:.15}
+
+.unete-header{text-align:center;margin-bottom:64px}
+.unete-header .sec-desc{max-width:520px;margin:0 auto}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.steps::before{
+  content:'';position:absolute;top:46px;
+  left:calc(12.5% + 24px);right:calc(12.5% + 24px);
+  height:2px;
+  background:linear-gradient(90deg,var(--blue2),var(--violet),var(--pink));
+  z-index:0;opacity:.4;
+}
+.step{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:22px;padding:38px 24px 32px;text-align:center;
+  position:relative;z-index:1;
+  transition:all .35s;backdrop-filter:blur(8px);
+}
+.step:hover{
+  transform:translateY(-8px);
+  border-color:rgba(124,58,237,.4);
+  box-shadow:0 20px 50px rgba(10,18,48,.5),0 0 30px rgba(124,58,237,.15);
+}
+.step-num{
+  width:54px;height:54px;
+  background:linear-gradient(135deg,var(--blue2),var(--violet));
+  border-radius:50%;margin:0 auto 22px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:900;
+  box-shadow:0 0 0 6px rgba(124,58,237,.12),0 8px 24px rgba(124,58,237,.35);
+  transition:box-shadow .3s;
+}
+.step:hover .step-num{box-shadow:0 0 0 10px rgba(124,58,237,.18),0 10px 30px rgba(124,58,237,.5)}
+.step h4{font-size:16px;font-weight:700;margin-bottom:10px}
+.step p{font-size:13px;color:var(--muted);line-height:1.65}
+.unete-cta{text-align:center;margin-top:52px}
+
+/* ════════════════════════════════════════
+   GALERÍA
+════════════════════════════════════════ */
+#galeria{background:linear-gradient(160deg,#EEF4FF 0%,#F5F0FF 50%,#EEF4FF 100%);color:#0D1B3E;overflow:hidden}
+#galeria .sec-desc{color:#4B5780}
+#galeria .tag{background:rgba(6,182,212,.1);border-color:rgba(6,182,212,.3);color:#0891B2}
+
+.gal-header{text-align:center;margin-bottom:52px}
+
+.gal-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:18px;
+}
+.gal-card{
+  border-radius:20px;overflow:hidden;
+  background:linear-gradient(145deg,#0D2060,#1a0a4e);
+  border:1px solid rgba(124,58,237,.2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:220px;cursor:pointer;transition:all .35s;position:relative;
+}
+.gal-card:first-child{grid-row:span 2;min-height:auto}
+.gal-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(37,99,235,.08),rgba(124,58,237,.08));
+  opacity:0;transition:opacity .35s;
+}
+.gal-card:hover{
+  transform:scale(1.03);
+  box-shadow:0 20px 50px rgba(13,27,62,.3),0 0 30px rgba(124,58,237,.15);
+  border-color:rgba(124,58,237,.45);
+}
+.gal-card:hover::before{opacity:1}
+.gal-ph{text-align:center;padding:32px 24px;position:relative;z-index:1}
+.gal-ph .gi{font-size:48px;display:block;margin-bottom:14px;filter:drop-shadow(0 0 15px rgba(124,58,237,.5));transition:transform .3s}
+.gal-card:hover .gi{transform:scale(1.15)}
+.gal-ph h4{font-size:15px;font-weight:700;color:var(--white);margin-bottom:6px}
+.gal-ph p{font-size:12px;color:rgba(255,255,255,.5)}
+.play{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .35s;
+  background:rgba(124,58,237,.15);backdrop-filter:blur(4px);
+}
+.gal-card:hover .play{opacity:1}
+.play-circle{
+  width:56px;height:56px;background:rgba(255,255,255,.95);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:#0D1B3E;font-weight:900;
+  transition:transform .2s;
+}
+.gal-card:hover .play-circle{transform:scale(1.1)}
+
+/* ════════════════════════════════════════
+   CONTACTO
+════════════════════════════════════════ */
+#contacto{background:var(--navy);overflow:hidden}
+#contacto .orb-blue{top:-60px;right:-40px;opacity:.25}
+#contacto .orb-pink{bottom:-60px;left:20%;opacity:.18}
+
+.ct-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
+
+.ct-info .tag{background:rgba(6,182,212,.12);border-color:rgba(6,182,212,.3);color:var(--teal)}
+.ct-info .sec-title{font-size:clamp(28px,4vw,44px)}
+.ct-info>p{color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:38px}
+
+.ct-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:26px}
+.ct-ico{
+  width:50px;height:50px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(124,58,237,.15));
+  border:1px solid rgba(124,58,237,.25);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  transition:transform .2s,box-shadow .2s;
+}
+.ct-item:hover .ct-ico{transform:scale(1.1);box-shadow:0 8px 25px rgba(124,58,237,.25)}
+.ct-txt{font-size:15px}
+.ct-txt strong{display:block;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.ct-txt a{color:var(--white);text-decoration:none;transition:color .2s}
+.ct-txt a:hover{color:var(--sky)}
+
+.ct-form{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:26px;padding:48px 42px;
+  backdrop-filter:blur(12px);position:relative;overflow:hidden;
+}
+.ct-form::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue2),var(--violet),transparent);
+}
+.ct-form h3{font-size:22px;font-weight:800;margin-bottom:30px}
+.fg{margin-bottom:20px}
+.fg label{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.fg input,.fg textarea,.fg select{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);border-radius:14px;
+  padding:14px 18px;font-size:14px;color:var(--white);
+  font-family:'Poppins',sans-serif;outline:none;
+  transition:border-color .3s,box-shadow .3s;
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{
+  border-color:var(--violet);
+  box-shadow:0 0 0 3px rgba(124,58,237,.15);
+}
+.fg select option{background:var(--navy2);color:var(--white)}
+.fg textarea{min-height:110px;resize:vertical}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ct-submit{
+  width:100%;background:linear-gradient(135deg,var(--blue2),var(--violet));
+  color:var(--white);border:none;padding:16px;border-radius:14px;
+  font-size:15px;font-weight:700;cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  transition:transform .3s,box-shadow .3s;margin-top:4px;
+  position:relative;overflow:hidden;
+}
+.ct-submit::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  opacity:0;transition:opacity .3s;
+}
+.ct-submit:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(124,58,237,.5)}
+.ct-submit:hover::before{opacity:1}
+.ct-submit span{position:relative;z-index:1}
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer{
+  background:linear-gradient(180deg,#070E1F 0%,#050C1A 100%);
+  border-top:1px solid rgba(255,255,255,.06);
+  padding:64px 20px 36px;
+}
+.ft-inner{max-width:1120px;margin:0 auto}
+.ft-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:52px;margin-bottom:52px}
+.ft-brand p{color:var(--muted);font-size:14px;line-height:1.75;max-width:280px;margin-top:16px}
+.ft-col h5{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--sky),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:20px;
+}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:10px}
+.ft-col a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
+.ft-col a:hover{color:var(--white)}
+.ft-bottom{
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+}
+.ft-bottom p{font-size:13px;color:rgba(255,255,255,.35)}
+.socials{display:flex;gap:10px}
+.social{
+  width:40px;height:40px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;text-decoration:none;transition:all .3s;
+}
+.social:hover{
+  background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(124,58,237,.2));
+  border-color:rgba(124,58,237,.4);transform:translateY(-3px);
+}
+
+/* ════════════════════════════════════════
+   WA FLOAT
+════════════════════════════════════════ */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:999;
+  width:60px;height:60px;background:linear-gradient(135deg,#25D366,#128C7E);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:28px;text-decoration:none;
+  box-shadow:0 6px 28px rgba(37,211,102,.45);
+  animation:hf-float 3.5s ease-in-out infinite;
+  transition:transform .25s;
+}
+.wa-float:hover{transform:scale(1.12)}
+
+/* ════════════════════════════════════════
+   SCROLL ANIMATIONS
+════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease}
+.reveal.up{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .75s ease,transform .75s ease}
+.reveal-left.up{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .75s ease,transform .75s ease}
+.reveal-right.up{opacity:1;transform:translateX(0)}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media(max-width:960px){
+  nav{padding:14px 22px}
+  .nav-links{display:none}
+  .q-grid,.mv-grid,.ct-grid{grid-template-columns:1fr}
+  .svc-grid,.dyn-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps::before{display:none}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  .gal-card:first-child{grid-row:auto;min-height:220px}
+  .lives-header{grid-template-columns:1fr}
+  .conv-box{padding:48px 28px}
+  .ft-top{grid-template-columns:1fr}
+  .fg-row{grid-template-columns:1fr}
+  .hf1,.hf2,.hf3,.hf4{display:none}
+}
+@media(max-width:600px){
+  section{padding:72px 16px}
+  .svc-grid,.dyn-grid,.steps{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr}
+  .hero-stats{gap:28px}
+  .ct-form{padding:28px 20px}
+  .mv-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">
+    <div class="logo-pill">🌙</div>
+    <div class="logo-name">Moon Live Agency<span>TikTok Live · Ibagué</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#quienes">Quiénes somos</a></li>
+    <li><a href="#hacemos">Qué hacemos</a></li>
+    <li><a href="#mision">Misión</a></li>
+    <li><a href="#lives">Lives</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#unete" class="nav-cta">Únete ✨</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="inicio">
+  <div class="orbs">
+    <div class="orb orb-blue" style="top:-120px;left:-80px"></div>
+    <div class="orb orb-purple" style="top:15%;right:-60px"></div>
+    <div class="orb orb-pink" style="bottom:5%;left:35%"></div>
+    <div class="orb orb-teal" style="bottom:15%;right:8%"></div>
+  </div>
+  <div class="grid-lines"></div>
+
+  <!-- Cards flotantes decorativas -->
+  <div class="hero-floats">
+    <div class="hf hf1">🔴 Live ahora</div>
+    <div class="hf hf2">📈 +500 espectadores</div>
+    <div class="hf hf3">💰 Monetización activa</div>
+    <div class="hf hf4">🎪 Estudio en Ibagué</div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="live-tag"><div class="live-dot"></div>Agencia TikTok Live · Ibagué, Colombia</div>
+    <h1 class="hero-title">
+      Tu talento merece<br/>
+      <span class="gtext">brillar en vivo</span>
+    </h1>
+    <p class="hero-sub">
+      Somos la primera agencia de TikTok Live de Ibagué. Te ayudamos a crecer, hacer lives de calidad y monetizar tu contenido de manera profesional.
+    </p>
+    <div class="hero-btns">
+      <a href="#unete" class="btn-glow"><span>🎯 Únete a la agencia</span></a>
+      <a href="#hacemos" class="btn-outline">🎬 Qué hacemos</a>
+    </div>
+    <div class="hero-stats">
+      <div class="reveal">
+        <div class="stat-n">100%</div>
+        <div class="stat-l">Enfoque TikTok Live</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-n">🏠</div>
+        <div class="stat-l">Estudio físico propio</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-n">Lives</div>
+        <div class="stat-l">Grupales e interactivos</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-n">🚀</div>
+        <div class="stat-l">Formación y crecimiento</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner" id="ticker-inner">
+    <div class="ticker-item">🔴 TikTok Live<div class="ticker-dot"></div></div>
+    <div class="ticker-item">🎪 Lives Grupales<div class="ticker-dot"></div></div>
+    <div class="ticker-item">💃 Batallas de Baile<div class="ticker-dot"></div></div>
+    <div class="ticker-item">🎤 Karaoke en Vivo<div class="ticker-dot"></div></div>
+    <div class="ticker-item">💰 Monetización Real<div class="ticker-dot"></div></div>
+    <div class="ticker-item">📍 Ibagué, Colombia<div class="ticker-dot"></div></div>
+    <div class="ticker-item">⚡ Retos Virales<div class="ticker-dot"></div></div>
+    <div class="ticker-item">🌙 Moon Live Agency<div class="ticker-dot"></div></div>
+    <div class="ticker-item">🔴 TikTok Live<div class="ticker-dot"></div></div>
+    <div class="ticker-item">🎪 Lives Grupales<div class="ticker-dot"></div></div>
+    <div class="ticker-item">💃 Batallas de Baile<div class="ticker-dot"></div></div>
+    <div class="ticker-item">🎤 Karaoke en Vivo<div class="ticker-dot"></div></div>
+    <div class="ticker-item">💰 Monetización Real<div class="ticker-dot"></div></div>
+    <div class="ticker-item">📍 Ibagué, Colombia<div class="ticker-dot"></div></div>
+    <div class="ticker-item">⚡ Retos Virales<div class="ticker-dot"></div></div>
+    <div class="ticker-item">🌙 Moon Live Agency<div class="ticker-dot"></div></div>
+  </div>
+</div>
+
+<!-- ══ QUIÉNES SOMOS ══ -->
+<section id="quienes">
+  <div class="orbs">
+    <div class="orb orb-blue" style="top:-80px;right:-60px;width:400px;height:400px;opacity:.07"></div>
+    <div class="orb orb-purple" style="bottom:-60px;left:-50px;width:350px;height:350px;opacity:.07"></div>
+  </div>
+  <div class="container">
+    <div class="q-grid">
+      <div class="q-visual reveal-left">
+        <div class="q-card-main">
+          <span class="moon-anim">🌙</span>
+          <h3>Moon Live Agency</h3>
+          <p>Nacimos en Ibagué para transformar el streaming en Colombia</p>
+          <div class="ftag ftag1"><span></span>🔴 En vivo ahora</div>
+          <div class="ftag ftag2"><span></span>📈 Crecimiento real</div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="tag">Quiénes somos</div>
+        <h2 class="sec-title" style="color:#0D1B3E">Una agencia que nació para <span class="gt">potenciar talentos</span></h2>
+        <p class="sec-desc">Moon Live Agency es una agencia nueva y con hambre de crecer, basada en Ibagué y enfocada 100% en TikTok Live. Nuestro propósito es claro: acompañar a creadores de contenido para que puedan brillar en las transmisiones en vivo, aprender a hacerlo bien y comenzar a generar ingresos reales con su talento.</p>
+        <p class="sec-desc" style="margin-top:14px">Creemos en la comunidad, en el entretenimiento auténtico y en el poder de los lives grupales para crear momentos memorables e interacción genuina con el público.</p>
+        <div class="chips">
+          <span class="chip">🎯 TikTok Live</span>
+          <span class="chip">📍 Ibagué</span>
+          <span class="chip">🤝 Comunidad</span>
+          <span class="chip">💰 Monetización</span>
+          <span class="chip">📚 Formación</span>
+          <span class="chip">🏠 Estudio propio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ QUÉ HACEMOS ══ -->
+<section id="hacemos">
+  <div class="orbs">
+    <div class="orb orb-blue" style="top:-80px;left:30%;opacity:.3;width:450px;height:450px"></div>
+    <div class="orb orb-purple" style="bottom:-80px;right:10%;opacity:.25;width:380px;height:380px"></div>
+  </div>
+  <div class="container">
+    <div class="svc-header reveal">
+      <div class="tag">Qué hacemos</div>
+      <h2 class="sec-title">Todo lo que necesitas para <span class="gtext">crecer en TikTok</span></h2>
+      <p class="sec-desc">Desde la formación hasta la monetización, te acompañamos en cada paso del camino.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-ico">🎓</div>
+        <h3>Formación en Lives</h3>
+        <p>Te enseñamos a hacer transmisiones de calidad: técnica, contenido, interacción y todo lo necesario para crecer en TikTok Live.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">🎪</div>
+        <h3>Lives Grupales</h3>
+        <p>Organizamos y producimos lives grupales con dinámicas entretenidas donde varios creadores participan en una misma transmisión.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">💰</div>
+        <h3>Monetización</h3>
+        <p>Te ayudamos a entender y aprovechar los sistemas de monetización de TikTok para generar ingresos reales con tu talento.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">📈</div>
+        <h3>Estrategia de Crecimiento</h3>
+        <p>Desarrollamos contigo estrategias personalizadas para aumentar tu audiencia, engagement y presencia en la plataforma.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">🏠</div>
+        <h3>Estudio Profesional</h3>
+        <p>Contamos con un espacio físico equipado en Ibagué para realizar tus lives de manera profesional y con ambiente ideal.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">🤝</div>
+        <h3>Comunidad y Red</h3>
+        <p>Accedes a una comunidad de streamers y talentos con quienes puedes colaborar, aprender y crecer juntos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MISIÓN Y VISIÓN ══ -->
+<section id="mision">
+  <div class="orbs">
+    <div class="orb orb-blue" style="top:-80px;right:-80px;width:600px;height:600px;opacity:.07"></div>
+    <div class="orb orb-purple" style="bottom:-80px;left:-60px;width:500px;height:500px;opacity:.07"></div>
+  </div>
+  <div class="container">
+    <div class="mv-header reveal">
+      <div class="tag">Misión y Visión</div>
+      <h2 class="sec-title" style="color:#0D1B3E">Para dónde vamos y <span class="gt">por qué existimos</span></h2>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card mission reveal-left">
+        <span class="mv-icon">🎯</span>
+        <h3><span style="background:linear-gradient(135deg,var(--sky),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Misión</span></h3>
+        <p>Crear espacios de entretenimiento e interacción a través de TikTok Live, comenzando con lives grupales y dinámicas en vivo que permitan generar comunidad, entretenimiento y oportunidades para nuevos talentos.</p>
+        <p>Buscamos ayudar a creadores de contenido a desarrollarse dentro de TikTok, brindándoles apoyo, formación y acompañamiento para que puedan crecer, mejorar sus transmisiones y comenzar a monetizar su contenido de manera profesional.</p>
+      </div>
+      <div class="mv-card vision reveal-right">
+        <span class="mv-icon">🌟</span>
+        <h3><span style="background:linear-gradient(135deg,var(--violet),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Visión</span></h3>
+        <p>Convertirse en una de las agencias de TikTok Live más reconocidas en Ibagué y expandirse a diferentes ciudades de Colombia, construyendo una agencia sólida, organizada y certificada por TikTok.</p>
+        <p>Queremos contar con una comunidad grande de streamers y talentos digitales que representen la agencia y puedan crecer profesionalmente en el mundo del entretenimiento en vivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LIVES GRUPALES ══ -->
+<section id="lives">
+  <div class="orbs">
+    <div class="orb orb-pink" style="bottom:-50px;left:20%;opacity:.2;width:350px;height:350px"></div>
+    <div class="orb orb-teal" style="top:10%;right:5%;opacity:.2;width:280px;height:280px"></div>
+  </div>
+  <div class="container">
+    <div class="lives-header">
+      <div class="reveal-left">
+        <div class="tag">Lives Grupales</div>
+        <h2 class="sec-title">Dinámicas que <span class="gtext">enganchan al público</span></h2>
+      </div>
+      <div class="reveal-right">
+        <p class="sec-desc">Nuestros lives grupales son el corazón de Moon Live Agency. Varios creadores participando juntos en dinámicas emocionantes que generan entretenimiento real e interacción genuina con la audiencia.</p>
+      </div>
+    </div>
+    <div class="dyn-grid">
+      <div class="dyn-card reveal">
+        <span class="dyn-icon">💃</span>
+        <h4>Batallas de Baile</h4>
+        <p>Creadores compitiendo con sus mejores movimientos mientras el público vota y reacciona en tiempo real.</p>
+      </div>
+      <div class="dyn-card reveal">
+        <span class="dyn-icon">⚡</span>
+        <h4>Retos Virales</h4>
+        <p>Challenges y retos en vivo que generan momentos memorables e interacción explosiva con la audiencia.</p>
+      </div>
+      <div class="dyn-card reveal">
+        <span class="dyn-icon">🎤</span>
+        <h4>Karaoke en Vivo</h4>
+        <p>Sesiones de karaoke donde los talentos demuestran sus voces y el público disfruta del show.</p>
+      </div>
+      <div class="dyn-card reveal">
+        <span class="dyn-icon">🎭</span>
+        <h4>Interacción con el Público</h4>
+        <p>Dinámicas diseñadas para que la audiencia sea protagonista y se sienta parte del show.</p>
+      </div>
+      <div class="dyn-card reveal">
+        <span class="dyn-icon">🎮</span>
+        <h4>Dinámicas de Entretenimiento</h4>
+        <p>Juegos, concursos y actividades que mantienen la energía alta durante toda la transmisión.</p>
+      </div>
+      <div class="dyn-card reveal">
+        <span class="dyn-icon">🔴</span>
+        <h4>Lives TikTok Optimizados</h4>
+        <p>Transmisiones profesionales optimizadas para el algoritmo de TikTok y máxima visibilidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONVOCATORIAS ══ -->
+<section id="convocatorias">
+  <div class="orbs">
+    <div class="orb orb-pink" style="top:-60px;right:10%;opacity:.4;width:350px;height:350px"></div>
+    <div class="orb orb-blue" style="bottom:-80px;left:-60px;opacity:.3;width:450px;height:450px"></div>
+    <div class="orb orb-teal" style="top:50%;right:-80px;opacity:.2;width:300px;height:300px"></div>
+  </div>
+  <div class="container">
+    <div class="conv-wrap reveal">
+      <div class="conv-box">
+        <div class="conv-badge"><div class="live-dot"></div>Convocatoria abierta</div>
+        <h2>¿Tienes talento?<br/><span class="gtext">Estamos buscándote</span></h2>
+        <p>Si te gusta el entretenimiento, disfrutas conectar con gente y quieres crecer en TikTok, este es tu momento. Estamos convocando talentos de Ibagué para nuestros lives grupales.</p>
+        <div class="benefits">
+          <div class="bene">Sin experiencia previa necesaria</div>
+          <div class="bene">Formación incluida</div>
+          <div class="bene">Estudio profesional</div>
+          <div class="bene">Oportunidad de monetizar</div>
+        </div>
+        <a href="#unete" class="btn-glow" style="font-size:16px;padding:19px 48px"><span>🚀 Postularme ahora</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ÚNETE ══ -->
+<section id="unete">
+  <div class="orbs">
+    <div class="orb orb-purple" style="top:-60px;left:25%;opacity:.2;width:400px;height:400px"></div>
+    <div class="orb orb-teal" style="bottom:-40px;right:15%;opacity:.15;width:300px;height:300px"></div>
+  </div>
+  <div class="container">
+    <div class="unete-header reveal">
+      <div class="tag">Únete a la agencia</div>
+      <h2 class="sec-title">Cuatro pasos para <span class="gtext">empezar tu historia</span></h2>
+      <p class="sec-desc">El proceso es sencillo. Solo necesitas talento, ganas de crecer y energía para hacer grandes lives.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h4>Contáctanos</h4>
+        <p>Escríbenos por WhatsApp o correo y cuéntanos sobre ti y tu interés en ser parte de la agencia.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h4>Conocemos tu talento</h4>
+        <p>Hacemos una pequeña entrevista o prueba para conocerte mejor y ver cómo encajas en el proyecto.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h4>Formación inicial</h4>
+        <p>Te brindamos la formación necesaria para que te desenvuelvas bien en los lives y la plataforma.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <h4>¡A transmitir!</h4>
+        <p>Comienzas a participar en nuestros lives grupales y a construir tu carrera como streamer profesional.</p>
+      </div>
+    </div>
+    <div class="unete-cta reveal">
+      <a href="https://wa.me/573116463588?text=Hola%2C%20quiero%20unirme%20a%20Moon%20Live%20Agency" target="_blank" class="btn-glow" style="font-size:16px;padding:19px 50px">
+        <span>📲 Quiero unirme – WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALERÍA ══ -->
+<section id="galeria">
+  <div class="orbs">
+    <div class="orb orb-blue" style="top:-40px;right:10%;width:300px;height:300px;opacity:.07"></div>
+    <div class="orb orb-purple" style="bottom:-40px;left:10%;width:280px;height:280px;opacity:.07"></div>
+  </div>
+  <div class="container">
+    <div class="gal-header reveal">
+      <div class="tag">Galería</div>
+      <h2 class="sec-title" style="color:#0D1B3E">Nuestros <span class="gt2">momentos en vivo</span></h2>
+      <p class="sec-desc">Aquí irán los clips y fotos de nuestros lives grupales. ¡El contenido está en camino!</p>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-card reveal-left">
+        <div class="gal-ph">
+          <span class="gi">🎬</span>
+          <h4>Highlights del Estudio</h4>
+          <p>Los mejores momentos de nuestros lives</p>
+        </div>
+        <div class="play"><div class="play-circle">▶</div></div>
+      </div>
+      <div class="gal-card reveal">
+        <div class="gal-ph">
+          <span class="gi">💃</span>
+          <h4>Batalla de Baile</h4>
+          <p>Clip de nuestra primera batalla</p>
+        </div>
+        <div class="play"><div class="play-circle">▶</div></div>
+      </div>
+      <div class="gal-card reveal">
+        <div class="gal-ph">
+          <span class="gi">🎤</span>
+          <h4>Karaoke Live</h4>
+          <p>Noche de karaoke con la comunidad</p>
+        </div>
+        <div class="play"><div class="play-circle">▶</div></div>
+      </div>
+      <div class="gal-card reveal">
+        <div class="gal-ph">
+          <span class="gi">⚡</span>
+          <h4>Retos Virales</h4>
+          <p>Los retos que más engancharon</p>
+        </div>
+        <div class="play"><div class="play-circle">▶</div></div>
+      </div>
+      <div class="gal-card reveal-right">
+        <div class="gal-ph">
+          <span class="gi">🌙</span>
+          <h4>Moon Live Night</h4>
+          <p>Nuestro live más especial</p>
+        </div>
+        <div class="play"><div class="play-circle">▶</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACTO ══ -->
+<section id="contacto">
+  <div class="orbs">
+    <div class="orb orb-blue" style="top:-60px;right:-40px;opacity:.25;width:400px;height:400px"></div>
+    <div class="orb orb-pink" style="bottom:-60px;left:20%;opacity:.18;width:350px;height:350px"></div>
+  </div>
+  <div class="container">
+    <div class="ct-grid">
+      <div class="ct-info reveal-left">
+        <div class="tag">Contacto</div>
+        <h2 class="sec-title">Hablemos y <span class="gtext">hagamos algo grande</span></h2>
+        <p>¿Tienes preguntas? ¿Quieres unirte? ¿Eres una marca interesada? Escríbenos, respondemos rápido.</p>
+        <div class="ct-item">
+          <div class="ct-ico">📱</div>
+          <div class="ct-txt"><strong>WhatsApp / Teléfono</strong><a href="https://wa.me/573116463588" target="_blank">311 646 3588</a></div>
+        </div>
+        <div class="ct-item">
+          <div class="ct-ico">✉️</div>
+          <div class="ct-txt"><strong>Correo electrónico</strong><a href="mailto:moonliveagency.col@gmail.com">moonliveagency.col@gmail.com</a></div>
+        </div>
+        <div class="ct-item">
+          <div class="ct-ico">📍</div>
+          <div class="ct-txt"><strong>Estudio – Dirección</strong>Manzana A, Casa 5, Barrio Villa Julieta,<br/>Tercer piso, Ibagué, Colombia</div>
+        </div>
+        <div class="ct-item">
+          <div class="ct-ico">🎵</div>
+          <div class="ct-txt"><strong>TikTok</strong><a href="https://www.tiktok.com" target="_blank">@moonliveagency</a></div>
+        </div>
+      </div>
+      <div class="ct-form reveal-right">
+        <h3>Envíanos un mensaje 💬</h3>
+        <div class="fg-row">
+          <div class="fg"><label>Nombre</label><input type="text" placeholder="¿Cómo te llamas?"/></div>
+          <div class="fg"><label>WhatsApp o email</label><input type="text" placeholder="Para contactarte"/></div>
+        </div>
+        <div class="fg">
+          <label>¿En qué podemos ayudarte?</label>
+          <select>
+            <option value="">Selecciona una opción</option>
+            <option>Quiero unirme como streamer</option>
+            <option>Quiero información sobre los lives</option>
+            <option>Soy una marca / patrocinador</option>
+            <option>Tengo otra consulta</option>
+          </select>
+        </div>
+        <div class="fg"><label>Mensaje</label><textarea placeholder="Cuéntanos más sobre lo que necesitas..."></textarea></div>
+        <button class="ct-submit" onclick="handleSubmit(this)"><span>Enviar mensaje 🚀</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <div class="nav-logo" style="margin-bottom:4px">
+          <div class="logo-pill" style="animation:none">🌙</div>
+          <div class="logo-name">Moon Live Agency<span>TikTok Live · Ibagué</span></div>
+        </div>
+        <p>La primera agencia de TikTok Live de Ibagué. Aquí los talentos crecen, los lives se producen con calidad y la comunidad se construye de verdad.</p>
+      </div>
+      <div class="ft-col">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#quienes">Quiénes somos</a></li>
+          <li><a href="#hacemos">Qué hacemos</a></li>
+          <li><a href="#mision">Misión y visión</a></li>
+          <li><a href="#lives">Lives grupales</a></li>
+          <li><a href="#galeria">Galería</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="https://wa.me/573116463588" target="_blank">📱 311 646 3588</a></li>
+          <li><a href="mailto:moonliveagency.col@gmail.com">✉️ moonliveagency.col@gmail.com</a></li>
+          <li><a href="#unete">🚀 Únete a la agencia</a></li>
+          <li><a href="#convocatorias">📢 Convocatorias</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p>© 2025 Moon Live Agency · Ibagué, Colombia · Todos los derechos reservados</p>
+      <div class="socials">
+        <a class="social" href="https://www.tiktok.com" target="_blank" title="TikTok">🎵</a>
+        <a class="social" href="https://wa.me/573116463588" target="_blank" title="WhatsApp">💬</a>
+        <a class="social" href="mailto:moonliveagency.col@gmail.com" title="Email">✉️</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573116463588?text=Hola%20Moon%20Live%20Agency%2C%20me%20interesa%20saber%20más" target="_blank" title="WhatsApp">💬</a>
+
+<!-- ══ SCRIPTS ══ -->
+<script>
+// ── Reveal on scroll ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const siblings = [...e.target.parentElement.children].filter(c =>
+        c.classList.contains('reveal') || c.classList.contains('reveal-left') || c.classList.contains('reveal-right')
+      );
+      const idx = siblings.indexOf(e.target);
+      setTimeout(() => e.target.classList.add('up'), idx * 90);
+      observer.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// ── Navbar shrink ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if(window.scrollY > 60){
+    nav.style.padding = '10px 56px';
+    nav.style.background = 'rgba(10,22,46,0.95)';
+  } else {
+    nav.style.padding = '16px 56px';
+    nav.style.background = 'rgba(13,27,62,0.7)';
+  }
+}, {passive: true});
+
+// ── Form submit ──
+function handleSubmit(btn) {
+  btn.innerHTML = '<span>✅ ¡Listo! Te contactamos pronto.</span>';
+  btn.style.background = 'linear-gradient(135deg,#22C55E,#16A34A)';
+  btn.disabled = true;
+  setTimeout(() => {
+    window.open('https://wa.me/573116463588?text=Hola%2C%20vine%20desde%20la%20web%20de%20Moon%20Live%20Agency', '_blank');
+  }, 900);
+}
+</script>
+</body>
+</html>
